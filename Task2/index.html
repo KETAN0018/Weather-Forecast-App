@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherNow - Real-Time Weather Forecast</title>
+
+  <!-- Google Fonts: Poppins for clean and modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Main Application Wrapper -->
+  <div class="app-container">
+    
+    <!-- Header / Navigation Bar -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">⛅</span>
+        <h1>WeatherNow</h1>
+      </div>
+      <p class="tagline">Real-Time Weather Forecast & Live Updates</p>
+    </header>
+
+    <!-- Main Weather Dashboard -->
+    <main class="weather-dashboard">
+      
+      <!-- Search and Action Controls -->
+      <section class="search-section" aria-label="City Search">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter city name (e.g. Surat, Mumbai, London)..."
+            autocomplete="off"
+            aria-label="City name"
+          />
+          <!-- Clear Button (Functional) -->
+          <button id="clearBtn" class="btn-clear" title="Clear input" aria-label="Clear Search Input">
+            &times;
+          </button>
+        </div>
+
+        <div class="button-group">
+          <!-- Search Submit Button -->
+          <button id="searchBtn" class="btn btn-search">
+            Search
+          </button>
+          
+          <!-- Refresh Current City Button -->
+          <button id="refreshBtn" class="btn btn-refresh" title="Refresh weather data">
+            🔄 Refresh
+          </button>
+        </div>
+      </section>
+
+      <!-- Status Indicator: Loading Spinner -->
+      <div id="loadingSpinner" class="status-box loading-container hidden" role="status">
+        <div class="spinner"></div>
+        <p>Fetching latest weather data...</p>
+      </div>
+
+      <!-- Status Indicator: Error Message Box -->
+      <div id="errorMessage" class="status-box error-container hidden" role="alert">
+        <span class="error-icon">⚠️</span>
+        <p id="errorText">City not found. Please check spelling and try again.</p>
+      </div>
+
+      <!-- Weather Information Display Container -->
+      <div id="weatherContent" class="weather-content">
+        
+        <!-- Primary Weather Card: City, Date, Temp & Conditions -->
+        <article class="current-weather-card">
+          <div class="card-header">
+            <div>
+              <h2 id="cityName" class="city-name">Surat, IN</h2>
+              <p id="currentDate" class="current-date">Sunday, Nov 29, 2026</p>
+            </div>
+            <span id="weatherBadge" class="weather-badge">Clouds</span>
+          </div>
+
+          <div class="card-main">
+            <!-- Weather Icon from OpenWeatherMap -->
+            <div class="icon-wrapper">
+              <img
+                id="weatherIcon"
+                src="https://openweathermap.org/img/wn/02d@4x.png"
+                alt="Weather Condition Icon"
+                class="weather-icon"
+              />
+            </div>
+
+            <!-- Temperature Reading -->
+            <div class="temp-wrapper">
+              <span id="temperature" class="temp-value">31</span>
+              <span class="temp-unit">°C</span>
+            </div>
+          </div>
+
+          <!-- Weather Description (e.g., Scattered Clouds) -->
+          <p id="weatherDescription" class="weather-description">Few Clouds</p>
+
+          <!-- Temperature Details Summary (Feels Like, Min, Max) -->
+          <div class="temp-highlights">
+            <div class="highlight-item">
+              <span class="highlight-label">Feels Like</span>
+              <span class="highlight-value"><span id="feelsLike">33</span>°C</span>
+            </div>
+            <div class="highlight-separator">|</div>
+            <div class="highlight-item">
+              <span class="highlight-label">Min Temp</span>
+              <span class="highlight-value"><span id="minTemp">27</span>°C</span>
+            </div>
+            <div class="highlight-separator">|</div>
+            <div class="highlight-item">
+              <span class="highlight-label">Max Temp</span>
+              <span class="highlight-value"><span id="maxTemp">33</span>°C</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secondary Weather Details Grid (4 Cards) -->
+        <section class="weather-details-grid" aria-label="Detailed Weather Metrics">
+          
+          <!-- Card 1: Humidity -->
+          <div class="detail-card">
+            <div class="detail-icon-circle humidity-bg">
+              <span>💧</span>
+            </div>
+            <div class="detail-info">
+              <p class="detail-label">Humidity</p>
+              <h3 class="detail-value"><span id="humidity">65</span>%</h3>
+            </div>
+          </div>
+
+          <!-- Card 2: Wind Speed -->
+          <div class="detail-card">
+            <div class="detail-icon-circle wind-bg">
+              <span>💨</span>
+            </div>
+            <div class="detail-info">
+              <p class="detail-label">Wind Speed</p>
+              <h3 class="detail-value"><span id="windSpeed">12.5</span> km/h</h3>
+            </div>
+          </div>
+
+          <!-- Card 3: Atmospheric Pressure -->
+          <div class="detail-card">
+            <div class="detail-icon-circle pressure-bg">
+              <span>🌡️</span>
+            </div>
+            <div class="detail-info">
+              <p class="detail-label">Pressure</p>
+              <h3 class="detail-value"><span id="pressure">1012</span> hPa</h3>
+            </div>
+          </div>
+
+          <!-- Card 4: Visibility -->
+          <div class="detail-card">
+            <div class="detail-icon-circle visibility-bg">
+              <span>👁️</span>
+            </div>
+            <div class="detail-info">
+              <p class="detail-label">Visibility</p>
+              <h3 class="detail-value"><span id="visibility">10.0</span> km</h3>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="app-footer">
+      <p>WeatherNow &bull; Built with HTML, CSS &amp; Vanilla JavaScript</p>
+      <p class="api-credit">Powered by OpenWeatherMap API</p>
+    </footer>
+
+  </div>
+
+  <!-- Main External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

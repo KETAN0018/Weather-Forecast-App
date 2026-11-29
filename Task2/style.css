@@ -1,0 +1,611 @@
+/* ==========================================================================
+   WeatherNow - CSS Stylesheet
+   Created with clean, modular, and beginner-friendly CSS3.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Root Variables (Color Palette, Spacing, and Typography)
+   -------------------------------------------------------------------------- */
+:root {
+  --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Primary Theme Colors */
+  --bg-gradient-start: #1c3b70;
+  --bg-gradient-mid: #2b589a;
+  --bg-gradient-end: #0f1c3f;
+  
+  /* Card and UI Component Colors */
+  --card-bg: rgba(255, 255, 255, 0.12);
+  --card-border: rgba(255, 255, 255, 0.22);
+  --card-hover-bg: rgba(255, 255, 255, 0.18);
+  
+  /* Text Colors */
+  --text-white: #ffffff;
+  --text-light: #e0e7ff;
+  --text-muted: #cbd5e1;
+  
+  /* Interactive Accent Colors */
+  --accent-blue: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --accent-badge: rgba(56, 189, 248, 0.25);
+  
+  /* Status Colors */
+  --error-bg: rgba(239, 68, 68, 0.2);
+  --error-border: rgba(239, 68, 68, 0.4);
+  --error-text: #fecaca;
+  
+  /* Metric Icon Circles */
+  --humidity-color: rgba(59, 130, 246, 0.25);
+  --wind-color: rgba(16, 185, 129, 0.25);
+  --pressure-color: rgba(245, 158, 11, 0.25);
+  --visibility-color: rgba(168, 85, 247, 0.25);
+  
+  /* Shadows and Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+  --shadow-card: 0 12px 35px rgba(0, 0, 0, 0.25);
+  --shadow-input: 0 4px 15px rgba(0, 0, 0, 0.15);
+  --transition-speed: 0.25s;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Global Styles
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 50%, var(--bg-gradient-end) 100%);
+  background-attachment: fixed;
+  color: var(--text-white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   3. Layout Container
+   -------------------------------------------------------------------------- */
+.app-container {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Header / Brand Bar
+   -------------------------------------------------------------------------- */
+.app-header {
+  text-align: center;
+}
+
+.app-header .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+}
+
+.app-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, #ffffff, #dbeafe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app-header .tagline {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Search & Action Controls
+   -------------------------------------------------------------------------- */
+.search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-full);
+  padding: 6px 14px 6px 18px;
+  box-shadow: var(--shadow-input);
+  transition: all var(--transition-speed) ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.search-icon {
+  font-size: 1.1rem;
+  margin-right: 10px;
+  opacity: 0.75;
+}
+
+.search-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-white);
+  font-size: 0.98rem;
+  font-family: inherit;
+  padding: 8px 0;
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Clear Input Button (Inside search box) */
+.btn-clear {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  outline: none;
+  color: var(--text-white);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  display: none; /* Shown dynamically via JS when text exists */
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  line-height: 1;
+}
+
+.btn-clear:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.08);
+}
+
+/* Action Buttons (Search & Refresh) */
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--transition-speed) ease;
+}
+
+.btn-search {
+  background: var(--accent-blue);
+  color: #0b1a30;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+}
+
+.btn-search:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+}
+
+.btn-refresh {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  color: var(--text-white);
+  flex: 0.6;
+}
+
+.btn-refresh:hover {
+  background: var(--card-hover-bg);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   6. Status Indicators (Loading Spinner & Error Messages)
+   -------------------------------------------------------------------------- */
+.status-box {
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  transition: all var(--transition-speed) ease;
+}
+
+/* Loading Box */
+.loading-container {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error Box */
+.error-container {
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 1.3rem;
+}
+
+/* Utility to toggle hidden elements */
+.hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Weather Dashboard Content
+   -------------------------------------------------------------------------- */
+.weather-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: opacity var(--transition-speed) ease;
+}
+
+/* Primary Weather Card */
+.current-weather-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.current-weather-card:hover {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.city-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.current-date {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-top: 2px;
+}
+
+.weather-badge {
+  background: var(--accent-badge);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: var(--accent-blue);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Main Temperature & Weather Icon */
+.card-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weather-icon {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+  transition: transform var(--transition-speed) ease;
+}
+
+.current-weather-card:hover .weather-icon {
+  transform: scale(1.06);
+}
+
+.temp-wrapper {
+  display: flex;
+  align-items: flex-start;
+}
+
+.temp-value {
+  font-size: 4.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.temp-unit {
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--accent-blue);
+  margin-top: 4px;
+  margin-left: 2px;
+}
+
+.weather-description {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-light);
+  text-transform: capitalize;
+  margin-bottom: 18px;
+}
+
+/* Temperature Summary Highlights Row */
+.temp-highlights {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.highlight-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.highlight-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.highlight-value {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.highlight-separator {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 1.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Secondary Weather Details Grid (4 Cards)
+   -------------------------------------------------------------------------- */
+.weather-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.detail-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: transform var(--transition-speed) ease, background var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.detail-card:hover {
+  transform: translateY(-3px);
+  background: var(--card-hover-bg);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.detail-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.humidity-bg {
+  background: var(--humidity-color);
+}
+
+.wind-bg {
+  background: var(--wind-color);
+}
+
+.pressure-bg {
+  background: var(--pressure-color);
+}
+
+.visibility-bg {
+  background: var(--visibility-color);
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.detail-value {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer Note
+   -------------------------------------------------------------------------- */
+.app-footer {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  padding-top: 10px;
+}
+
+.api-credit {
+  font-size: 0.76rem;
+  opacity: 0.7;
+  margin-top: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive Design (Mobile & Tablet Media Queries)
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .app-header h1 {
+    font-size: 1.9rem;
+  }
+
+  .button-group {
+    flex-direction: row;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  .current-weather-card {
+    padding: 20px 18px;
+  }
+
+  .city-name {
+    font-size: 1.5rem;
+  }
+
+  .temp-value {
+    font-size: 3.8rem;
+  }
+
+  .weather-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .temp-highlights {
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+
+  .weather-details-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .detail-card {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .detail-icon-circle {
+    width: 40px;
+    height: 40px;
+    font-size: 1.15rem;
+  }
+
+  .detail-value {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .weather-details-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .card-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
